@@ -27,8 +27,8 @@ android {
         applicationId = "com.lito.planify.dashboard"
         minSdk = 29 // XORO CPF 10PF: Android 10
         targetSdk = 37
-        versionCode = 5
-        versionName = "1.0.4"
+        versionCode = 6
+        versionName = "1.0.5"
         // El RTC del marco no conserva la hora: cualquier fecha anterior a la compilación es falsa.
         buildConfigField("long", "BUILD_TIME", "${System.currentTimeMillis()}L")
     }

@@ -66,7 +66,7 @@ Ubicación del tiempo (búsqueda en Open-Meteo), horario de pantalla (entre sema
 <img src="docs/images/settings.png" alt="Ajustes" />
 
 ### Reloj nocturno
-Fuera de horario, o al pulsar la luna de la barra lateral, la pantalla no se apaga: queda la hora en grande, la fecha y el tiempo de ahora, en negrita y en blanco sobre negro (también el icono, que en color apenas se veía), con la retroiluminación al mínimo (1 de 255). Tocarlo enseña el dashboard; fuera de horario, durante 5 minutos.
+Fuera de horario, o al pulsar la luna de la barra lateral, la pantalla no se apaga: queda la hora en grande, la fecha y el tiempo de ahora, en negrita y en gris sobre negro. El reloj usa el mismo ajuste de brillo que el resto del dashboard. Tocarlo enseña el dashboard; fuera de horario, durante 5 minutos.
 
 <img src="docs/images/night.png" alt="Reloj nocturno" />
 
@@ -244,7 +244,7 @@ scripts/install.sh --build        # la primera vez, por USB
 ### Fase 8: arranque y energía
 
 - **Arranque personalizado** (`scripts/boot/install.sh`): sustituye el logo del bootloader y la animación de arranque por los de Planify. La partición FAT del bootloader **declara 128 MB pero mide 32 MB**, y justo detrás va `env`, así que nunca se monta en el marco: se edita una copia en el PC, se comprueba que ningún clúster cae fuera y se escribe verificando el hash. `--restore` vuelve a los de fábrica.
-- **Horario de pantalla:** fuera de horario, por defecto, la pantalla se queda con un **reloj nocturno** (hora, fecha y tiempo sobre negro, con la retroiluminación al mínimo); tocarlo enseña el dashboard 5 minutos. Si se desactiva en Ajustes, la pantalla se apaga de verdad con `lockNow()` y se enciende con una alarma exacta; el táctil no la despierta (el botón de encendido sí) y, encendida fuera de horario, se vuelve a apagar a los 5 minutos.
+- **Horario de pantalla:** fuera de horario, por defecto, la pantalla se queda con un **reloj nocturno** (hora, fecha y tiempo sobre negro, con el brillo elegido en Ajustes); tocarlo enseña el dashboard 5 minutos. Si se desactiva en Ajustes, la pantalla se apaga de verdad con `lockNow()` y se enciende con una alarma exacta; el táctil no la despierta (el botón de encendido sí) y, encendida fuera de horario, se vuelve a apagar a los 5 minutos.
 - **Sin suspensión del kernel:** el script de arranque deja un wakelock del kernel (`/sys/power/wake_lock`), porque en esta placa la suspensión está rota (ver [lo que aprendimos](#lo-que-aprendimos)).
 
 ### Fase 9: primer uso
@@ -273,7 +273,7 @@ Barra lateral con Hoy, Calendario, Tiempo, Tareas, sincronizar, Ajustes y apagar
 | **Calendario** | Dos semanas en dos filas, deslizando en vertical: el tiempo de cada día, los eventos y una caja con las rutinas |
 | **Tiempo** | Hoy de 00 a 23 h y 7 días; la semana siguiente en gráfica; tocar un día abre sus 24 horas con su cabecera |
 | **Tareas** | Todas las listas elegidas, en columnas |
-| **Reloj nocturno** | Fuera de horario, o al pulsar la luna: hora, fecha y tiempo en gris sobre negro con la retroiluminación al 100 %. Tocarlo enseña el dashboard |
+| **Reloj nocturno** | Fuera de horario, o al pulsar la luna: hora, fecha y tiempo en gris sobre negro con el brillo elegido en Ajustes. Tocarlo enseña el dashboard |
 | **Ajustes** | Ubicación del tiempo (Open-Meteo), horario de pantalla (con reloj nocturno o apagado), brillo (deslizador o automático), Conexión (estado del Wi-Fi) y los botones de Wi-Fi, Ajustes de Android, cerrar sesión y apagar o reiniciar |
 
 Por dentro (detalle en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)):
